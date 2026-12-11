@@ -7,9 +7,11 @@ namespace Cinema
     public sealed class CinemaProjection : MonoBehaviour
     {
         [SerializeField] private VideoClip clip;
+        [SerializeField] private string streamUrl;
         [SerializeField] private Shader screenShader;
         [SerializeField, Range(144, 1080)] private int standardHeight = 540;
         [SerializeField, Min(1f)] private float standardAspect = 2.39f;
+        [SerializeField, Range(0f, 1f)] private float standardCropAnchor = .5f;
 
         private static readonly int Video = Shader.PropertyToID("_VideoTex");
         private static readonly int ScreenBounds = Shader.PropertyToID("_ScreenBounds");
@@ -50,11 +52,13 @@ namespace Cinema
 
         private void Prepare()
         {
-            if (clip == null || screenShader == null || (screens[0] == null && screens[1] == null)) return;
+            bool streamVideo = !string.IsNullOrWhiteSpace(streamUrl);
+            if ((!streamVideo && clip == null) || screenShader == null || (screens[0] == null && screens[1] == null)) return;
             player = gameObject.AddComponent<VideoPlayer>();
             player.playOnAwake = false;
-            player.source = VideoSource.VideoClip;
-            player.clip = clip;
+            player.source = streamVideo ? VideoSource.Url : VideoSource.VideoClip;
+            if (streamVideo) player.url = streamUrl;
+            else player.clip = clip;
             player.renderMode = VideoRenderMode.APIOnly;
             player.audioOutputMode = VideoAudioOutputMode.None;
             player.waitForFirstFrame = true;
@@ -98,11 +102,11 @@ namespace Cinema
                 standardTexture.Create();
             }
             float scopeAspect = Mathf.Max(sourceAspect, standardAspect);
-            BindScreen(0, standardTexture != null ? standardTexture : currentFrame, scopeAspect, sourceAspect / scopeAspect);
-            BindScreen(1, currentFrame, sourceAspect, 1f);
+            BindScreen(0, standardTexture != null ? standardTexture : currentFrame, scopeAspect, sourceAspect / scopeAspect, standardCropAnchor);
+            BindScreen(1, currentFrame, sourceAspect, 1f, .5f);
         }
 
-        private void BindScreen(int index, Texture video, float framingAspect, float sourceHeight)
+        private void BindScreen(int index, Texture video, float framingAspect, float sourceHeight, float cropAnchor)
         {
             var screen = screens[index];
             if (screen == null || !screen.TryGetComponent(out MeshFilter filter) || filter.sharedMesh == null) return;
@@ -121,7 +125,7 @@ namespace Cinema
             props.SetTexture(Video, video);
             props.SetVector(ScreenBounds, new Vector4(local.min.x, local.min.y, local.size.x, local.size.y));
             props.SetVector(PictureArea, new Vector4(Mathf.Min(1f, framingAspect / screenAspect), Mathf.Min(1f, screenAspect / framingAspect), 0f, 0f));
-            props.SetVector(SourceArea, new Vector4(1f, sourceHeight, 0f, 0f));
+            props.SetVector(SourceArea, new Vector4(1f, sourceHeight, 0f, (1f - sourceHeight) * cropAnchor));
             screen.SetPropertyBlock(props);
         }
 

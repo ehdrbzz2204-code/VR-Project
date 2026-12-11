@@ -45,4 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cinema.CinemaProjection
   clip: {fileID: 32900000, guid: 0f706ea809fac144586c7aaff0ec8bcc, type: 3}
+  streamUrl: https://www.kmdb.or.kr/trailer/play/MK060441_P02.mp4
   screenShader: {fileID: 4800000, guid: e939aac3f0d566f449357b9ea12bb8cb, type: 3}
+  standardCropAnchor: 0
