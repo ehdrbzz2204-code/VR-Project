@@ -55,7 +55,7 @@ Shader "Cinema/Video Screen"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float2 uv = (input.uv - .5) / _PictureArea.xy + .5;
                 if (any(uv < 0) || any(uv > 1)) return half4(0, 0, 0, 1);
-                uv = (uv - .5) * _SourceArea.xy + .5;
+                uv = uv * _SourceArea.xy + _SourceArea.zw;
                 return SAMPLE_TEXTURE2D(_VideoTex, sampler_VideoTex, uv);
             }
             ENDHLSL
