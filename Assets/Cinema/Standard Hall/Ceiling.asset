@@ -17,8 +17,8 @@ Mesh:
     firstVertex: 0
     vertexCount: 4
     localAABB:
-      m_Center: {x: 0, y: 6.65, z: 3}
-      m_Extent: {x: 10, y: 0, z: 9.05}
+      m_Center: {x: 0, y: 7.8500004, z: 3}
+      m_Extent: {x: 11.2, y: 0, z: 9.05}
   m_Shapes:
     vertices: []
     shapes: []
@@ -97,7 +97,7 @@ Mesh:
       format: 0
       dimension: 0
     m_DataSize: 96
-    _typelessdata: 000020c1cdccd4409a99c1c000000000000080bf0000000000002041cdccd4409a99c1c000000000000080bf0000000000002041cdccd440cdcc404100000000000080bf00000000000020c1cdccd440cdcc404100000000000080bf00000000
+    _typelessdata: 333333c13433fb409a99c1c000000000000080bf00000000333333413433fb409a99c1c000000000000080bf00000000333333413433fb40cdcc404100000000000080bf00000000333333c13433fb40cdcc404100000000000080bf00000000
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -151,8 +151,8 @@ Mesh:
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: 0, y: 6.65, z: 3}
-    m_Extent: {x: 10, y: 0, z: 9.05}
+    m_Center: {x: 0, y: 7.8500004, z: 3}
+    m_Extent: {x: 11.2, y: 0, z: 9.05}
   m_MeshUsageFlags: 0
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 
